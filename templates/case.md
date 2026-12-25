@@ -4,6 +4,7 @@
 - Opened:
 - Answered by (a person):
 - Answer by, and the agent's limit (half of it):
+- People affected, and when they were told:
 
 ## Evidence
 
@@ -14,6 +15,7 @@
 - Hypothesis:
 - Action (name in actions.toml):
 - Could break:
+- Evidence it would erase, and where the copy is:
 - Undo:
 
 ## Decision
@@ -29,7 +31,7 @@
 ## Check
 
 - Seen from the user's side:
-- Service back at:
+- Service back at, and people told at:
 - Undone (yes or no):
 
 ## Lesson

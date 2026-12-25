@@ -1,0 +1,12 @@
+{
+  "name": "bainbridge",
+  "description": "The Bainbridge operations method",
+  "owner": { "name": "kt" },
+  "plugins": [
+    {
+      "name": "bainbridge",
+      "description": "An operations method for teams that let AI agents do part of the work.",
+      "source": "./"
+    }
+  ]
+}

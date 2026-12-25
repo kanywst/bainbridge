@@ -1,0 +1,9 @@
+{
+  "name": "bainbridge",
+  "description": "An operations method for teams that let AI agents do part of the work. One case file per signal, and a check of what the agent may do today.",
+  "author": { "name": "kt", "url": "https://github.com/kanywst" },
+  "homepage": "https://github.com/kanywst/bainbridge",
+  "repository": "https://github.com/kanywst/bainbridge",
+  "license": "MIT",
+  "keywords": ["operations", "sre", "incident-response", "runbook", "on-call"]
+}

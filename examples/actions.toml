@@ -1,0 +1,39 @@
+# A made-up team of four that runs an internal web service on three hosts.
+
+[[signal]]
+name = "errors-on-one-host"
+kind = "alert"
+owner = "duty"
+answer_within_minutes = 15
+next = "team lead"
+silence = "no error-rate metric for 10 minutes is its own alert"
+
+[[signal]]
+name = "access-request"
+kind = "request"
+owner = "duty"
+answer_within_minutes = 480
+next = "team lead"
+silence = "none for 7 days: send a test request, the form may be broken"
+
+[[action]]
+name = "read-host-logs"
+class = "read"
+mode = "auto"
+
+[[action]]
+name = "take-host-out"
+class = "contained"
+mode = "approve"
+runbook = "runbooks/take-host-out.md"
+undo = "put the host back into the load balancer"
+verify = "errors seen by users are back to normal and the other hosts cope"
+hand_runs = [{ by = "Aiko", on = 2026-12-10 }, { by = "Ben", on = 2026-11-20 }]
+approved_in_a_row = 4
+
+[[action]]
+name = "grant-access"
+class = "permanent"
+mode = "propose"
+undo = "remove the grant. What was read in the meantime cannot be taken back"
+verify = "the person can open the page they asked for and nothing else"

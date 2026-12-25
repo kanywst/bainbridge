@@ -1,0 +1,26 @@
+# What starts work, and what may be done about it.
+# Raising a mode goes through review. Anyone may lower one at once.
+# Check it every day with: python3 bainbridge.py check actions.toml
+
+# [limits] # say why if you change these
+# hand_run_days = 90
+# approvals_for_auto = 10
+# keepers_for_auto = 2
+
+[[signal]]
+name = "a-signal-you-get-often"
+kind = "alert" # alert | request | change | schedule
+owner = "duty"
+answer_within_minutes = 15
+next = "team lead"
+silence = "what it means if this signal stops arriving, and after how long"
+
+[[action]]
+name = "an-action-you-take"
+class = "contained" # read | contained | wide | permanent
+mode = "propose" # hand | propose | approve | auto
+runbook = "" # path from this file
+undo = ""
+verify = ""
+hand_runs = [] # { by = "name", on = 2026-12-10 }, one per person. Remove people who leave.
+approved_in_a_row = 0 # back to 0 on a rejection, an undo or a failed check

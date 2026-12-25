@@ -1,82 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 430" width="660" height="430" role="img" font-family="-apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans', 'Noto Sans CJK JP', sans-serif" font-size="15"><title>Who does each step in each mode. In hand, a person proposes, decides and acts. In propose, the agent proposes. In approve, the agent also acts after a yes. In auto, no one is asked.</title>
-<text x="222" y="26" fill="#1f2328" text-anchor="middle" font-size="14" font-weight="700">Open</text>
-<text x="304" y="26" fill="#1f2328" text-anchor="middle" font-size="14" font-weight="700">Evidence</text>
-<text x="386" y="26" fill="#1f2328" text-anchor="middle" font-size="14" font-weight="700">Propose</text>
-<text x="468" y="26" fill="#1f2328" text-anchor="middle" font-size="14" font-weight="700">Decide</text>
-<text x="550" y="26" fill="#1f2328" text-anchor="middle" font-size="14" font-weight="700">Act</text>
-<text x="632" y="26" fill="#1f2328" text-anchor="middle" font-size="14" font-weight="700">Verify</text>
-<text x="0" y="88" fill="#1f2328" text-anchor="start" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">hand</text>
-<text x="178" y="71" fill="#1f2328" text-anchor="end" font-size="13" font-weight="400">person</text>
-<text x="178" y="105" fill="#0b57d0" text-anchor="end" font-size="13" font-weight="400">agent</text>
-<path d="M190 66H664M190 100H664" fill="none" stroke="#c4cad1" stroke-width="1" stroke-linejoin="round"/>
-<path d="M222 66H263.0V83.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M263.0 83.0V100H304" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M304 100H345.0V83.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M345.0 83.0V66H386" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M386 66H427.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M427.0 66H468" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M468 66H509.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M509.0 66H550" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M550 66H591.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M591.0 66H632" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M214 66a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
-<path d="M296 100a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
-<path d="M378 66a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
-<path d="M460 66a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
-<path d="M542 66a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
-<path d="M624 66a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
-<text x="0" y="182" fill="#1f2328" text-anchor="start" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">propose</text>
-<path d="M190 160H664M190 194H664" fill="none" stroke="#c4cad1" stroke-width="1" stroke-linejoin="round"/>
-<path d="M222 160H263.0V177.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M263.0 177.0V194H304" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M304 194H345.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M345.0 194H386" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M386 194H427.0V177.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M427.0 177.0V160H468" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M468 160H509.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M509.0 160H550" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M550 160H591.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M591.0 160H632" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M214 160a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
-<path d="M296 194a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
-<path d="M378 194a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
-<path d="M460 160a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
-<path d="M542 160a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
-<path d="M624 160a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
-<text x="0" y="276" fill="#1f2328" text-anchor="start" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">approve</text>
-<path d="M190 254H664M190 288H664" fill="none" stroke="#c4cad1" stroke-width="1" stroke-linejoin="round"/>
-<path d="M222 254H263.0V271.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M263.0 271.0V288H304" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M304 288H345.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M345.0 288H386" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M386 288H427.0V271.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M427.0 271.0V254H468" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M468 254H509.0V271.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M509.0 271.0V288H550" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M550 288H591.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M591.0 288H632" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M214 254a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
-<path d="M296 288a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
-<path d="M378 288a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
-<path d="M460 254a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
-<path d="M542 288a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
-<path d="M624 288a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
-<text x="0" y="370" fill="#1f2328" text-anchor="start" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">auto</text>
-<path d="M190 348H664M190 382H664" fill="none" stroke="#c4cad1" stroke-width="1" stroke-linejoin="round"/>
-<path d="M222 348H263.0V365.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
-<path d="M263.0 365.0V382H304" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M304 382H345.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M345.0 382H386" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M386 382H427.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M427.0 382H468" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M468 382H509.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M509.0 382H550" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M550 382H591.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M591.0 382H632" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
-<path d="M214 348a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
-<path d="M296 382a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
-<path d="M378 382a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
-<path d="M460 382a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
-<path d="M542 382a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
-<path d="M624 382a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 450" width="480" height="450" role="img" font-family="-apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans', 'Noto Sans CJK JP', sans-serif" font-size="15"><title>Who does each step in each mode. In hand, a person proposes, decides and acts. In propose, the agent proposes. In approve, the agent also acts after a yes. In auto, no one is asked.</title>
+<text x="106" y="26" fill="#1f2328" text-anchor="middle" font-size="12.5" font-weight="700">Open</text>
+<text x="174" y="26" fill="#1f2328" text-anchor="middle" font-size="12.5" font-weight="700">Evidence</text>
+<text x="242" y="26" fill="#1f2328" text-anchor="middle" font-size="12.5" font-weight="700">Propose</text>
+<text x="310" y="26" fill="#1f2328" text-anchor="middle" font-size="12.5" font-weight="700">Decide</text>
+<text x="378" y="26" fill="#1f2328" text-anchor="middle" font-size="12.5" font-weight="700">Act</text>
+<text x="446" y="26" fill="#1f2328" text-anchor="middle" font-size="12.5" font-weight="700">Verify</text>
+<text x="84" y="64" fill="#1f2328" text-anchor="start" font-size="16" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">hand</text>
+<text x="76" y="85" fill="#1f2328" text-anchor="end" font-size="12" font-weight="400">person</text>
+<text x="76" y="117" fill="#0b57d0" text-anchor="end" font-size="12" font-weight="400">agent</text>
+<path d="M84 80H468M84 112H468" fill="none" stroke="#c4cad1" stroke-width="1" stroke-linejoin="round"/>
+<path d="M106 80H140.0V96.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M140.0 96.0V112H174" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M174 112H208.0V96.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M208.0 96.0V80H242" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M242 80H276.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M276.0 80H310" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M310 80H344.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M344.0 80H378" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M378 80H412.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M412.0 80H446" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M98 80a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
+<path d="M166 112a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
+<path d="M234 80a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
+<path d="M302 80a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
+<path d="M370 80a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
+<path d="M438 80a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
+<text x="84" y="164" fill="#1f2328" text-anchor="start" font-size="16" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">propose</text>
+<path d="M84 180H468M84 212H468" fill="none" stroke="#c4cad1" stroke-width="1" stroke-linejoin="round"/>
+<path d="M106 180H140.0V196.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M140.0 196.0V212H174" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M174 212H208.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M208.0 212H242" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M242 212H276.0V196.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M276.0 196.0V180H310" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M310 180H344.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M344.0 180H378" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M378 180H412.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M412.0 180H446" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M98 180a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
+<path d="M166 212a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
+<path d="M234 212a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
+<path d="M302 180a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
+<path d="M370 180a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
+<path d="M438 180a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
+<text x="84" y="264" fill="#1f2328" text-anchor="start" font-size="16" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">approve</text>
+<path d="M84 280H468M84 312H468" fill="none" stroke="#c4cad1" stroke-width="1" stroke-linejoin="round"/>
+<path d="M106 280H140.0V296.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M140.0 296.0V312H174" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M174 312H208.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M208.0 312H242" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M242 312H276.0V296.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M276.0 296.0V280H310" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M310 280H344.0V296.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M344.0 296.0V312H378" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M378 312H412.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M412.0 312H446" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M98 280a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
+<path d="M166 312a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
+<path d="M234 312a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
+<path d="M302 280a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
+<path d="M370 312a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
+<path d="M438 312a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
+<text x="84" y="364" fill="#1f2328" text-anchor="start" font-size="16" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">auto</text>
+<path d="M84 380H468M84 412H468" fill="none" stroke="#c4cad1" stroke-width="1" stroke-linejoin="round"/>
+<path d="M106 380H140.0V396.0" fill="none" stroke="#1f2328" stroke-width="6" stroke-linejoin="round"/>
+<path d="M140.0 396.0V412H174" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M174 412H208.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M208.0 412H242" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M242 412H276.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M276.0 412H310" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M310 412H344.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M344.0 412H378" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M378 412H412.0" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M412.0 412H446" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M98 380a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#1f2328"/>
+<path d="M166 412a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
+<path d="M234 412a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
+<path d="M302 412a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
+<path d="M370 412a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
+<path d="M438 412a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z" fill="#0b57d0"/>
 </svg>

@@ -2,7 +2,8 @@
 """Draw the figures: python3 docs/figures.py
 
 Writes docs/<figure>.<lang>.<theme>.svg. GitHub shows an SVG as an image, so each
-theme needs its own file and the text uses fonts the reader already has.
+theme needs its own file and the text uses fonts the reader already has. The
+figures are 480 wide, so that the text is still readable on a phone.
 """
 from html import escape
 from pathlib import Path
@@ -60,55 +61,56 @@ class Svg:
 CASE = {
     "en": {
         "title": "One made-up case, minute by minute. The agent collects evidence and proposes, Ben approves, the agent acts, and Ben tells the users.",
-        "person": "Ben, on duty", "agent": "Agent", "service": "web-2 fails 12% of requests", "ok": "0.1%, back to normal",
-        "left": {4: ["answers the alert"], 5: ["tells the people affected"], 8: ["says yes"], 17: ["tells them it is back"]},
-        "right": {3: ["collects evidence, read only"], 7: ["proposes: take web-2 out", "undo: put it back"], 9: ["dry run, then takes web-2 out"], 16: ["checks: the other hosts cope"]},
-        "signal": "Alert",
+        "person": "Ben, on duty", "agent": "Agent", "service": "errors 12%", "ok": "errors 0.1%",
+        "left": {4: ["answers the alert"], 5: ["tells the people", "affected"], 8: ["says yes"], 17: ["says it is back"]},
+        "right": {3: ["collects evidence", "read only"], 7: ["proposes: web-2 out", "undo: put it back"], 9: ["dry run, then", "takes web-2 out"], 16: ["checks that the", "other hosts cope"]},
+        "signal": "Alert: web-2",
     },
     "ja": {
         "title": "架空のケースの経過。エージェントが証拠を集めて提案し、Ben が承認し、エージェントが実行し、Ben が利用者に知らせる。",
-        "person": "当番の Ben", "agent": "エージェント", "service": "web-2 のエラー率 12%", "ok": "0.1% に復旧",
-        "left": {4: ["アラートに応答"], 5: ["影響を受ける人に連絡"], 8: ["承認"], 17: ["復旧を連絡"]},
-        "right": {3: ["証拠を集める (読み取りのみ)"], 7: ["提案: web-2 を外す", "戻し方: web-2 を入れ直す"], 9: ["dry run の後、web-2 を外す"], 16: ["ほかのホストの余裕を確認"]},
-        "signal": "アラート",
+        "person": "当番の Ben", "agent": "エージェント", "service": "エラー 12%", "ok": "エラー 0.1%",
+        "left": {4: ["アラートに応答"], 5: ["影響を受ける", "人に連絡"], 8: ["承認"], 17: ["復旧を連絡"]},
+        "right": {3: ["証拠を集める", "読み取りのみ"], 7: ["提案: web-2 を外す", "戻し方: 入れ直す"], 9: ["dry run の後、", "web-2 を外す"], 16: ["ほかのホストの", "余裕を確認"]},
+        "signal": "アラート: web-2",
     },
 }
 
 
 def case(lang, theme):
     t = CASE[lang]
-    s = Svg(660, 580, t["title"], theme)
+    s = Svg(480, 592, t["title"], theme)
     step, top = 31, 78
     y = lambda minute: top + (minute - 2) * step  # noqa: E731
-    person, agent = 318, 392
+    person, agent = 226, 290
 
     s.text(person + 8, 28, t["person"], "ink", "end", 16, 700)
     s.text(agent - 8, 28, t["agent"], "agent", "start", 16, 700)
     for m in sorted({2, 11, *t["left"], *t["right"]}):
-        s.text(46, y(m) + 5, f"10:{m:02}", "soft", "end", 13, mono=True)
+        s.text(42, y(m) + 5, f"10:{m:02}", "soft", "end", 13, mono=True)
     # the service: red while users see errors
-    s.shape(f"M62 {y(2)}h12V{y(11)}h-12z", "bad")
-    s.path(f"M68 {y(11)}V{y(17)}", "line", 2)
-    s.text(84, y(2) + 24, t["service"], "bad", size=14, weight=700)
-    s.text(84, y(11) + 5, t["ok"], "ink", size=14, weight=700)
+    s.shape(f"M52 {y(2)}h12V{y(11)}h-12z", "bad")
+    s.path(f"M58 {y(11)}V{y(17)}", "line", 2)
+    s.text(74, y(2) + 24, t["service"], "bad", size=14, weight=700)
+    s.text(74, y(11) + 5, t["ok"], "ink", size=14, weight=700)
 
     s.path(f"M{person} {y(2)}V{y(17)}", "line", 2)
     s.path(f"M{agent} {y(2)}V{y(17)}", "line", 2)
-    s.path(f"M84 {y(2)}H{agent}", "ink", 2)
+    s.path(f"M74 {y(2)}H{agent}", "ink", 2)
     s.dot(agent, y(2), "ink", 4)
     s.dot(person, y(2), "ink", 4)
-    s.text(84, y(2) - 9, t["signal"], "ink", weight=700)
+    s.text(74, y(2) - 9, t["signal"], "ink", weight=700)
     # who holds the case
     s.path(f"M{agent} {y(3)}V{y(7)}M{agent} {y(9)}V{y(16)}", "agent", 6)
     s.arrow(agent, person + 1, y(7), "agent")
     s.arrow(person, agent - 1, y(8), "ink")
     for m, lines in t["left"].items():
         s.dot(person, y(m), "ink")
-        s.text(person - 16, y(m) + 5, lines[0], "ink", "end", weight=700 if m == 8 else 400)
+        for i, line in enumerate(lines):
+            s.text(person - 14, y(m) + 5 + i * 20, line, "ink", "end", weight=700 if m == 8 else 400)
     for m, lines in t["right"].items():
         s.dot(agent, y(m), "agent")
         for i, line in enumerate(lines):
-            s.text(agent + 16, y(m) + 5 + i * 20, line, "ink" if i == 0 else "soft")
+            s.text(agent + 14, y(m) + 5 + i * 20, line, "soft" if i and m in (3, 7) else "ink")
     return s
 
 
@@ -130,18 +132,18 @@ WHO = {"hand": "PAPPPP", "propose": "PAAPPP", "approve": "PAAPAA", "auto": "PAAA
 
 def modes(lang, theme):
     t = MODES[lang]
-    s = Svg(660, 430, t["title"], theme)
-    x0, dx, gap = 222, 82, 34
+    s = Svg(480, 450, t["title"], theme)
+    x0, dx, gap = 106, 68, 32
     for i, step in enumerate(t["steps"]):
-        s.text(x0 + i * dx, 26, step, "ink", "middle", 14, 700)
+        s.text(x0 + i * dx, 26, step, "ink", "middle", 12.5, 700)
     for r, (mode, who) in enumerate(WHO.items()):
-        up = 66 + r * 94
+        up = 80 + r * 100
         low = up + gap
-        s.text(0, up + 22, mode, "ink", size=17, weight=700, mono=True)
+        s.text(x0 - 22, up - 16, mode, "ink", size=16, weight=700, mono=True)
         if r == 0:  # the colours carry it from here on
-            s.text(x0 - 44, up + 5, t["person"], "ink", "end", 13)
-            s.text(x0 - 44, low + 5, t["agent"], "agent", "end", 13)
-        s.path(f"M{x0 - 32} {up}H{x0 + 5 * dx + 32}M{x0 - 32} {low}H{x0 + 5 * dx + 32}", "line", 1)
+            s.text(x0 - 30, up + 5, t["person"], "ink", "end", 12)
+            s.text(x0 - 30, low + 5, t["agent"], "agent", "end", 12)
+        s.path(f"M{x0 - 22} {up}H{x0 + 5 * dx + 22}M{x0 - 22} {low}H{x0 + 5 * dx + 22}", "line", 1)
         for i in range(5):
             a, b = who[i], who[i + 1]
             xa, xb = x0 + i * dx, x0 + (i + 1) * dx

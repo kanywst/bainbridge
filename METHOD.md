@@ -52,7 +52,7 @@ Each action has a mode.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/modes.en.dark.svg">
-  <img src="docs/modes.en.light.svg" width="660" alt="Who does each step in each mode. In hand, a person proposes, decides and acts. In propose, the agent proposes. In approve, the agent also acts after a yes. In auto, no one is asked.">
+  <img src="docs/modes.en.light.svg" width="520" alt="Who does each step in each mode. In hand, a person proposes, decides and acts. In propose, the agent proposes. In approve, the agent also acts after a yes. In auto, no one is asked.">
 </picture>
 
 The class of the action sets the highest mode it can ever have.

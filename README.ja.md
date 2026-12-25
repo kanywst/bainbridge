@@ -25,7 +25,7 @@ FAIL action take-host-out: approve, allowed only propose
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/case.ja.dark.svg">
-  <img src="docs/case.ja.light.svg" width="660" alt="架空のケースの経過。エージェントが証拠を集めて提案し、Ben が承認し、エージェントが実行し、Ben が利用者に知らせる。">
+  <img src="docs/case.ja.light.svg" width="520" alt="架空のケースの経過。エージェントが証拠を集めて提案し、Ben が承認し、エージェントが実行し、Ben が利用者に知らせる。">
 </picture>
 
 これは架空のケースで、[記録のファイル](examples/cases/2026-12-18-errors-web-2.md) (英語) もある。誰が何を行うかは、[操作のモード](METHOD.ja.md#エージェントに任せる範囲)で決まる。

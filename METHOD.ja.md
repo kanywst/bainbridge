@@ -52,7 +52,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/modes.ja.dark.svg">
-  <img src="docs/modes.ja.light.svg" width="660" alt="モードごとの各段階の担当。hand は人間が提案、判断、実行する。propose はエージェントが提案する。approve は承認後の実行もエージェントが行う。auto は誰にも確認しない。">
+  <img src="docs/modes.ja.light.svg" width="520" alt="モードごとの各段階の担当。hand は人間が提案、判断、実行する。propose はエージェントが提案する。approve は承認後の実行もエージェントが行う。auto は誰にも確認しない。">
 </picture>
 
 モードの上限は、操作の種類で決まる。

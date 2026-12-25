@@ -25,7 +25,7 @@ This is one case in which the agent may act after a yes:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/case.en.dark.svg">
-  <img src="docs/case.en.light.svg" width="660" alt="One made-up case, minute by minute. The agent collects evidence and proposes, Ben approves, the agent acts, and Ben tells the users.">
+  <img src="docs/case.en.light.svg" width="520" alt="One made-up case, minute by minute. The agent collects evidence and proposes, Ben approves, the agent acts, and Ben tells the users.">
 </picture>
 
 It is a made-up case, and [this is its file](examples/cases/2026-12-18-errors-web-2.md). Who does what depends on [the mode of the action](METHOD.md#how-far-an-agent-may-go).

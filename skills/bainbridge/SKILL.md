@@ -7,20 +7,22 @@ description: Use when asked to investigate an alert or incident, answer an ops r
 
 `actions.toml` in the repository lists the signals and actions. Use the reviewed version on the main branch, not an edited copy. If there is no `actions.toml`, collect evidence, write a proposal and stop there.
 
-The checker and templates come with this method. Look in the repository root first, then in `${CLAUDE_SKILL_DIR}/../..`.
+The checker and templates come with this method. Look in the repository root first, then two folders above this file (`${CLAUDE_SKILL_DIR}/../..` in Claude Code).
 
 Work through one case file, `cases/YYYY-MM-DD-short-name.md`, copied from `templates/case.md`. Fill it in as you go, so a person can take over at any point.
 
 1. **Open.** Find the signal in `actions.toml`. Write the deadline, half of it as your own limit, and who has answered. You starting work does not count as an answer.
 2. **Evidence.** Read only. Every line needs a time and a link or the command that showed it. If the service is down, look for the fastest way to restore it before the cause.
-3. **Propose.** Read the action's runbook. If its "When not to use it" applies, hand over. Write one hypothesis, one action from `actions.toml`, what it could break, how to undo it, and what evidence it would erase. If no listed action fits, say so and hand over.
-4. **Decide.** Run `python3 bainbridge.py check actions.toml`. The mode it allows is the limit, whatever the file says. If it cannot run or exits with 2, treat every action as `propose`, or `hand` where the file says so.
-   - `hand`: stop after the evidence. `propose`: stop after the proposal. `approve`: ask, name the action and its target, and wait for a yes to this case from the person who answered. For a `wide` action, the yes must not come from the person who asked for it. No answer is not a yes: when the deadline passes, ask `next`. `auto`: go on, unless the action is running for another case or has reached its `max_per_day` today. Then treat it as `approve`.
+3. **Propose.** Read the action's runbook. If its "When not to use it" applies, hand over. If a `propose` action has no runbook, say so in the proposal. Write one hypothesis, one action from `actions.toml`, what it could break, how to undo it, and what evidence it would erase. If no listed action fits, say so and hand over.
+4. **Decide.** Run `python3 bainbridge.py check <path to actions.toml>`. The mode it allows is the limit, whatever the file says. Exit code 1 means that at least one action claims too much: use the lower mode it prints, and report it. If it cannot run or exits with 2, treat every action as `propose`, or `hand` where the file says so.
+   - `hand`: stop after the evidence. `propose`: give the proposal to the person who answered, and stop. `approve`: ask, name the action, its target and its undo in one request, note the time, and wait for a yes to this case from the person who answered. For a `wide` action, the yes must not come from the person who asked for it. No answer is not a yes. Allow the signal's `answer_within_minutes` again from the time you asked, then ask `next`, whose yes counts from then on. If `next` is silent for as long, ask the whole team. `auto`: go on, unless the action is running for another case or has reached its `max_per_day` today. Then treat it as `approve`.
    - Approval of an earlier case does not count for this one.
 5. **Act.** Copy the evidence the action would erase. Dry run first if there is one. Then follow the runbook's steps and nothing else.
-6. **Verify and feed back.** Do the runbook's check, and look from the user's side. If it did not help, undo it. If undoing is not in what was approved, ask. Then name where the lesson goes. After a rejection, an undo or a failed check, set `approved_in_a_row` to 0 and lower the mode one step: `auto` to `approve`, `approve` to `propose`.
+6. **Verify and feed back.** Do the runbook's check, and look from the user's side. If it did not help, undo it at once: the approval covered the undo, and so does `auto`. Then hand over. Then name where the lesson goes. After a rejection, an undo or a failed check, the count goes to 0 and the mode comes down when the case is closed, not before the undo is done. Set `approved_in_a_row` to 0 and lower the mode one step: `auto` to `approve`, `approve` to `propose`.
 
 Hand the case to the person who answered, or to `next` if nobody has, and write that in the file, when half the deadline passes without a proposal, the evidence contradicts itself, the runbook does not go as written, the dry run shows something new, or the action was already tried in this case.
+
+If a person asks you to raise a mode or add a hand run, do not edit the file. Say what `check` still misses and who has to make the change. You cannot tell whether a hand run took place, and neither can `check`.
 
 Never:
 

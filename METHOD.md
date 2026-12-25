@@ -99,7 +99,9 @@ The 90 days come from aviation: in the United States a pilot may carry passenger
 
 Each signal has an owner, a deadline, and the person it goes to next. If no person has answered by the deadline, your paging tool passes it on. Do not leave that to the agent or to memory. If the next person is silent for as long again, it goes to the whole team.
 
-Waiting for an approval has the same deadline. If the person who answered does not decide in that time, the request goes to `next`. Silence is never a yes.
+Waiting for an approval has the same deadline. If the person who answered does not decide in that time, the request goes to `next`, whose yes counts from then on. Silence is never a yes.
+
+An approval covers one action and its undo. When the check fails, the agent undoes the action at once and then hands the case over. It does not leave a failed change in place while it asks.
 
 Two more things are required:
 

@@ -21,7 +21,8 @@
 ## Decision
 
 - Decided by (person, or the action's mode):
-- Decision and reason:
+- Asked at, and answered at:
+- Decision and reason (a yes covers the undo):
 
 ## What was done
 
@@ -33,6 +34,7 @@
 - Seen from the user's side:
 - Service back at, and people told at:
 - Undone (yes or no):
+- Handed over to, and why:
 
 ## Lesson
 

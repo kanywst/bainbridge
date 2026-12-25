@@ -165,6 +165,17 @@ class Check(unittest.TestCase):
             with self.subTest(body[:40]):
                 self.assertEqual(self.run_check(body)[0], 2)
 
+    def test_figures_are_up_to_date(self):
+        env = {"__file__": str(ROOT / "docs/figures.py"), "__name__": "figures"}
+        exec((ROOT / "docs/figures.py").read_text(encoding="utf-8"), env)
+        env["OUT"] = self.dir
+        for name, draw in env["FIGURES"].items():
+            for lang in ("en", "ja"):
+                for theme in env["THEMES"]:
+                    file = f"{name}.{lang}.{theme}.svg"
+                    draw(lang, theme).save(file)
+                    self.assertEqual((self.dir / file).read_text("utf-8"), (ROOT / "docs" / file).read_text("utf-8"), file)
+
     def test_shipped_files(self):
         for name in ("examples/actions.toml", "templates/actions.toml"):
             with contextlib.redirect_stdout(io.StringIO()):

@@ -50,6 +50,11 @@
 | `approve` | 承認後に実行する | 毎回承認する |
 | `auto` | 実行して報告する | 通常どおり信号に応答し、報告を読む |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/modes.ja.dark.svg">
+  <img src="docs/modes.ja.light.svg" width="660" alt="モードごとの各段階の担当。hand は人間が提案、判断、実行する。propose はエージェントが提案する。approve は承認後の実行もエージェントが行う。auto は誰にも確認しない。">
+</picture>
+
 モードの上限は、操作の種類で決まる。
 
 | 種類 | 見分け方 | 上限 |

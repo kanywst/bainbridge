@@ -21,23 +21,14 @@ FAIL action take-host-out: approve, allowed only propose
 
 この日から、エージェントは提案だけを書き、ホストを外すのは人間になる。誰かがもう一度手で行えば、エージェントは再び実行できる。
 
-どの信号も同じ段階を通る。
+承認があればエージェントが実行できる操作では、1 件の対応は次のように進む。
 
-```mermaid
-flowchart LR
-  S([信号]) --> O[開く<br>人間が応答する]
-  O --> E[証拠]
-  E --> P[提案<br>操作と戻し方を 1 つずつ]
-  P --> D{操作の<br>モード}
-  D -- hand か propose --> H[人間が実行する]
-  D -- approve --> Y[人間が承認し<br>エージェントが実行する]
-  D -- auto --> A[エージェントが実行する]
-  H --> V[確認と反映]
-  Y --> V
-  A --> V
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/case.ja.dark.svg">
+  <img src="docs/case.ja.light.svg" width="660" alt="架空のケースの経過。エージェントが証拠を集めて提案し、Ben が承認し、エージェントが実行し、Ben が利用者に知らせる。">
+</picture>
 
-[1 件の始まりから終わりまでの記録](examples/cases/2026-12-18-errors-web-2.md) (英語) も用意した。
+これは架空のケースで、[記録のファイル](examples/cases/2026-12-18-errors-web-2.md) (英語) もある。誰が何を行うかは、[操作のモード](METHOD.ja.md#エージェントに任せる範囲)で決まる。
 
 ## なぜ作るか
 

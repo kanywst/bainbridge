@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 580" width="660" height="580" role="img" font-family="-apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans', 'Noto Sans CJK JP', sans-serif" font-size="15"><title>架空のケースの経過。エージェントが証拠を集めて提案し、Ben が承認し、エージェントが実行し、Ben が利用者に知らせる。</title>
+<text x="326" y="28" fill="#1f2328" text-anchor="end" font-size="16" font-weight="700">当番の Ben</text>
+<text x="384" y="28" fill="#0b57d0" text-anchor="start" font-size="16" font-weight="700">エージェント</text>
+<text x="46" y="83" fill="#59636e" text-anchor="end" font-size="13" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10:02</text>
+<text x="46" y="114" fill="#59636e" text-anchor="end" font-size="13" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10:03</text>
+<text x="46" y="145" fill="#59636e" text-anchor="end" font-size="13" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10:04</text>
+<text x="46" y="176" fill="#59636e" text-anchor="end" font-size="13" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10:05</text>
+<text x="46" y="238" fill="#59636e" text-anchor="end" font-size="13" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10:07</text>
+<text x="46" y="269" fill="#59636e" text-anchor="end" font-size="13" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10:08</text>
+<text x="46" y="300" fill="#59636e" text-anchor="end" font-size="13" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10:09</text>
+<text x="46" y="362" fill="#59636e" text-anchor="end" font-size="13" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10:11</text>
+<text x="46" y="517" fill="#59636e" text-anchor="end" font-size="13" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10:16</text>
+<text x="46" y="548" fill="#59636e" text-anchor="end" font-size="13" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10:17</text>
+<path d="M62 78h12V357h-12z" fill="#cf222e"/>
+<path d="M68 357V543" fill="none" stroke="#c4cad1" stroke-width="2" stroke-linejoin="round"/>
+<text x="84" y="102" fill="#cf222e" text-anchor="start" font-size="14" font-weight="700">web-2 のエラー率 12%</text>
+<text x="84" y="362" fill="#1f2328" text-anchor="start" font-size="14" font-weight="700">0.1% に復旧</text>
+<path d="M318 78V543" fill="none" stroke="#c4cad1" stroke-width="2" stroke-linejoin="round"/>
+<path d="M392 78V543" fill="none" stroke="#c4cad1" stroke-width="2" stroke-linejoin="round"/>
+<path d="M84 78H392" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<path d="M388 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z" fill="#1f2328"/>
+<path d="M314 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z" fill="#1f2328"/>
+<text x="84" y="69" fill="#1f2328" text-anchor="start" font-size="15" font-weight="700">アラート</text>
+<path d="M392 109V233M392 295V512" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M392 233H328" fill="none" stroke="#0b57d0" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M319 233l11 -6v12z" fill="#0b57d0"/>
+<path d="M318 264H382" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M391 264l-11 -6v12z" fill="#1f2328"/>
+<path d="M312 140a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#1f2328"/>
+<text x="302" y="145" fill="#1f2328" text-anchor="end" font-size="15" font-weight="400">アラートに応答</text>
+<path d="M312 171a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#1f2328"/>
+<text x="302" y="176" fill="#1f2328" text-anchor="end" font-size="15" font-weight="400">影響を受ける人に連絡</text>
+<path d="M312 264a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#1f2328"/>
+<text x="302" y="269" fill="#1f2328" text-anchor="end" font-size="15" font-weight="700">承認</text>
+<path d="M312 543a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#1f2328"/>
+<text x="302" y="548" fill="#1f2328" text-anchor="end" font-size="15" font-weight="400">復旧を連絡</text>
+<path d="M386 109a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#0b57d0"/>
+<text x="408" y="114" fill="#1f2328" text-anchor="start" font-size="15" font-weight="400">証拠を集める (読み取りのみ)</text>
+<path d="M386 233a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#0b57d0"/>
+<text x="408" y="238" fill="#1f2328" text-anchor="start" font-size="15" font-weight="400">提案: web-2 を外す</text>
+<text x="408" y="258" fill="#59636e" text-anchor="start" font-size="15" font-weight="400">戻し方: web-2 を入れ直す</text>
+<path d="M386 295a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#0b57d0"/>
+<text x="408" y="300" fill="#1f2328" text-anchor="start" font-size="15" font-weight="400">dry run の後、web-2 を外す</text>
+<path d="M386 512a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z" fill="#0b57d0"/>
+<text x="408" y="517" fill="#1f2328" text-anchor="start" font-size="15" font-weight="400">ほかのホストの余裕を確認</text>
+</svg>

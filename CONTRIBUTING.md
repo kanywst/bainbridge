@@ -22,4 +22,6 @@ python3 bainbridge.py check examples/actions.toml --date 2026-12-26
 npx markdownlint-cli2 "**/*.md"
 ```
 
+The figures come from `python3 docs/figures.py`. Change the script, not the SVG files.
+
 `bainbridge.py` uses only the Python standard library, so that a team can copy one file. Keep it that way.

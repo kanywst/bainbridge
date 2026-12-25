@@ -21,23 +21,14 @@ FAIL action take-host-out: approve, allowed only propose
 
 From that day the agent writes the proposal and a person takes the host out. When someone has done it by hand again, the agent may act again.
 
-Every signal goes through the same steps:
+This is one case in which the agent may act after a yes:
 
-```mermaid
-flowchart LR
-  S([Signal]) --> O[Open<br>a person answers]
-  O --> E[Evidence]
-  E --> P[Propose<br>one action, one undo]
-  P --> D{Mode of<br>the action}
-  D -- hand or propose --> H[A person acts]
-  D -- approve --> Y[A person says yes,<br>the agent acts]
-  D -- auto --> A[The agent acts]
-  H --> V[Verify and<br>feed back]
-  Y --> V
-  A --> V
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/case.en.dark.svg">
+  <img src="docs/case.en.light.svg" width="660" alt="One made-up case, minute by minute. The agent collects evidence and proposes, Ben approves, the agent acts, and Ben tells the users.">
+</picture>
 
-Here is [one case from start to finish](examples/cases/2026-12-18-errors-web-2.md).
+It is a made-up case, and [this is its file](examples/cases/2026-12-18-errors-web-2.md). Who does what depends on [the mode of the action](METHOD.md#how-far-an-agent-may-go).
 
 ## Why
 

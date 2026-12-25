@@ -50,6 +50,11 @@ Each action has a mode.
 | `approve` | Acts after approval | Approves each time |
 | `auto` | Acts, then reports | Answers the signal as usual and reads the report |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/modes.en.dark.svg">
+  <img src="docs/modes.en.light.svg" width="660" alt="Who does each step in each mode. In hand, a person proposes, decides and acts. In propose, the agent proposes. In approve, the agent also acts after a yes. In auto, no one is asked.">
+</picture>
+
 The class of the action sets the highest mode it can ever have.
 
 | Class | Test | Highest mode |

@@ -1,0 +1,16 @@
+name: Problem
+description: A rule that contradicts another, a wrong fact, or a wrong result from the checker.
+labels: []
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: Quote the text, or paste the smallest actions.toml that shows it and the output you got.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+      description: Link a primary source if it is about a fact.

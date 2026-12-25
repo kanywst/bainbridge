@@ -1,0 +1,12 @@
+# Changelog
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A change to a rule, a limit or the format of `actions.toml` is always listed here, because teams copy those.
+
+## Unreleased
+
+### Added
+
+- The method: four rules, six steps, four modes and four classes of action
+- `bainbridge.py check`, which reports what each action is allowed to do today
+- Templates, a made-up example and an agent skill
+- A Claude Code plugin manifest

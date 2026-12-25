@@ -1,0 +1,34 @@
+name: Field report
+description: You tried the method, or part of it. Reports of stopping count too.
+title: "Field report: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: This form is public. Leave out host names, customer data, credentials and anything your employer would not publish.
+  - type: input
+    id: team
+    attributes:
+      label: Team and duration
+      placeholder: 4 people, 6 weeks
+    validations:
+      required: true
+  - type: textarea
+    id: used
+    attributes:
+      label: What you used it for
+      description: The kind of signal, and the mode each action reached.
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers, before and after
+      description: Time to restore, proposals accepted as written, minutes spent checking the agent. Write "not measured" if so.
+  - type: textarea
+    id: changed
+    attributes:
+      label: What did not fit
+      description: Limits you changed, steps you skipped, or why you stopped.
+    validations:
+      required: true

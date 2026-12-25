@@ -2,13 +2,46 @@
 
 An operations method for teams that let AI agents do part of the work. It starts from an alert, a request or a change, and ends when someone has checked that the service is back.
 
-[日本語](README.ja.md) | [The method](METHOD.md) | [Example](examples/)
+**English** | [日本語](README.ja.md)
+
+[![CI](https://github.com/kanywst/bainbridge/actions/workflows/ci.yml/badge.svg)](https://github.com/kanywst/bainbridge/actions/workflows/ci.yml)
 
 > Status: v0.1, a proposal. No team has run it yet. The numbers in it are starting points, not findings.
 
+## What it looks like
+
+A team lets an agent take a failing host out of the load balancer after a person approves. Three months pass, and nobody has done it by hand since 10 December:
+
+```console
+$ python3 bainbridge.py check examples/actions.toml --date 2027-03-15
+...
+FAIL action take-host-out: approve, allowed only propose
+       last done by hand 95 days ago, limit 90
+```
+
+From that day the agent writes the proposal and a person takes the host out. When someone has done it by hand again, the agent may act again.
+
+Every signal goes through the same steps:
+
+```mermaid
+flowchart LR
+  S([Signal]) --> O[Open<br>a person answers]
+  O --> E[Evidence]
+  E --> P[Propose<br>one action, one undo]
+  P --> D{Mode of<br>the action}
+  D -- hand or propose --> H[A person acts]
+  D -- approve --> Y[A person says yes,<br>the agent acts]
+  D -- auto --> A[The agent acts]
+  H --> V[Verify and<br>feed back]
+  Y --> V
+  A --> V
+```
+
+Here is [one case from start to finish](examples/cases/2026-12-18-errors-web-2.md).
+
 ## Why
 
-Development has methods for working with agents, such as AI-DLC and spec-driven development. They start from something to build. Operations starts from something that happened, and what we found for it is either a description of one company's internal systems or the manual of one product. [Sources and comparison](METHOD.md#how-it-compares).
+Development has methods for working with agents, such as AI-DLC and spec-driven development. They start from something to build. Operations starts from something that happened, and most of what we found for it describes one company's internal systems or is the manual of one product. AI-DLC has an operations phase, which starts when development ends. [Sources and comparison](METHOD.md#how-it-compares).
 
 ## The four rules
 
@@ -17,28 +50,51 @@ Development has methods for working with agents, such as AI-DLC and spec-driven 
 3. **An agent acts alone only on work a person has recently done by hand.** When the practice lapses, the agent goes back to writing proposals, and people act.
 4. **Test the call for help.** Send a fake signal and time how long it takes a person to act.
 
-Rule 3 is the one we have not seen elsewhere, and it is where the name comes from.
+Rule 3 is where the name comes from. Pilots and reactor operators lose a permission when they are out of practice. Here the machine loses it. We have not seen that elsewhere, in [a search that was not exhaustive](METHOD.md#how-it-compares).
 
 ## Quick start
 
-You need Python 3.11 or later. Nothing to install.
+You need Python 3.11 or later. The checker is one file with no dependencies.
 
 ```sh
+git clone https://github.com/kanywst/bainbridge
+cd bainbridge
 python3 bainbridge.py check examples/actions.toml --date 2026-12-26
 ```
 
-It prints what each action is really allowed to do today, and fails if the file claims more than that.
+It prints how far each action may go today, and fails if the file claims more than that. It cannot tell whether what the file says is true. [Review does that](METHOD.md#going-up-and-coming-down).
 
 Then, with your own team:
 
-1. **Day 1.** Copy [templates/actions.toml](templates/actions.toml). Write down one signal you get often and the two or three actions you take for it. Set every action to `propose`.
+1. **Day 1.** Copy `bainbridge.py` and `templates/` to the root of your operations repository, then copy [templates/actions.toml](templates/actions.toml) to the root as well. Keep cases in `cases/` and runbooks in `runbooks/`. Write down one signal you get often and the two or three actions you take for it. Set every action to `propose`.
 2. **Weeks 1 to 4.** Give the agent read-only access. For each case it fills in [templates/case.md](templates/case.md) up to the proposal. A person decides and acts. Meanwhile, write a runbook for each action from [templates/runbook.md](templates/runbook.md) and have someone follow it by hand.
 3. **Week 4.** Look at the cases. Raise an action to `approve` if its proposals were right and `bainbridge.py check` allows it. Give the agent the credentials for that action only.
-4. **Later.** Raise it to `auto` under the [stricter conditions](METHOD.md#going-up-and-coming-down). Run `check` every day, for example in CI, since practice can lapse without anyone editing the file.
+4. **Later.** Raise it to `auto` under the [stricter conditions](METHOD.md#going-up-and-coming-down). Run `check` every day, since practice can lapse without anyone editing the file. [templates/check-daily.yml](templates/check-daily.yml) does it in GitHub Actions.
 
 Stop, or go back to `propose`, when checking the agent takes longer than doing the work.
 
-If you use Claude Code, copy [skills/bainbridge](skills/bainbridge) into `.claude/skills/`, and `bainbridge.py` and `templates/` into the root of the same repository.
+### With an agent
+
+In Claude Code, this installs the [skill](skills/bainbridge/SKILL.md), the checker and the templates:
+
+```text
+/plugin install bainbridge --marketplace kanywst/bainbridge
+```
+
+For another agent that reads skills, copy `skills/bainbridge` to where it looks for them, and `bainbridge.py` and `templates/` to the root of your repository. The skill tells the agent how to behave. What stops it is the credentials it does not have.
+
+## What is here
+
+| File | For |
+| --- | --- |
+| [METHOD.md](METHOD.md) | The method: steps, modes, conditions, drills, roles |
+| [bainbridge.py](bainbridge.py) | The check |
+| [templates/](templates/) | Action list, case, runbook, daily check |
+| [examples/](examples/) | A made-up team of four |
+| [skills/bainbridge](skills/bainbridge/SKILL.md) | Instructions for the agent |
+| [CHANGELOG.md](CHANGELOG.md) | Changes to rules, limits and the file format |
+
+If you try it, [tell us what happened](https://github.com/kanywst/bainbridge/issues/new?template=field-report.yml), also if you stopped. [CONTRIBUTING.md](CONTRIBUTING.md) has the rest.
 
 ## The name
 
@@ -55,7 +111,7 @@ Bainbridge is not involved in this project and has not endorsed it.
 The other three rules can be read from one accident. Flannan Isles is a lighthouse west of the Outer Hebrides in Scotland. In December 1900 its three keepers disappeared, most likely swept away while securing gear at the landing. The light was out from 15 to 25 December.
 
 - **Rule 1.** A passing ship noticed on the first night. A man on shore, whose job was to look for the light, recorded it as not seen night after night. Haze could hide it for four or five nights in a row. He was starting to worry, but the report mentions no point at which he had to tell anyone, and recommends setting one.
-- **Rule 2.** When the relief boat found the station empty on 26 December, the men left there lit the lamp that night and searched the island the next day.
+- **Rule 2.** The relief boat found the station empty on 26 December. After a look through the buildings, the men left there lit the lamp that night. They searched the rest of the island the next day.
 - **Rule 4.** Eight days before the accident, the principal keeper had said he would like to hoist a signal "just to ascertain how soon it would be seen ashore and how soon it would be acted upon".
 
 Source: [Northern Lighthouse Board](https://www.nlb.org.uk/history/flannan-isles/), including the superintendent's report of 8 January 1901. The Board's own pages disagree on when the ship's report reached it: [18 December](https://www.nlb.org.uk/lighthouses/flannan-islands/), or only after the disappearance was known.

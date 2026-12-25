@@ -141,6 +141,15 @@ One person can hold several. On a team of three, that is normal.
 
 Whoever approves a `wide` action should not be the person who asked for it.
 
+### Working alone
+
+Some rules need a second person. If you run everything yourself, change them like this:
+
+- **`next`** says that nobody follows, for example `next = "nobody: the case stays open"`. When the deadline passes, the agent stops and waits. Silence is still not a yes.
+- **Raising a mode** takes two days. Write the change on one day, read it again on another day, and merge it then. The agent never writes it.
+- **`auto`** is for `read` actions only. Leave `keepers_for_auto` at 2: with one keeper, every other action stops at `approve`.
+- **When you are away**, nobody answers. Lower every action except `read` to `propose` before you leave.
+
 ## What to measure
 
 - Time from the signal to a person or agent starting, and to the service being back

@@ -23,7 +23,7 @@ answer_within_minutes = 15
 RUNS = '[{ by = "a", on = 2026-12-01 }, { by = "b", on = 2026-12-01 }]'
 GOOD = {
     "name": '"x"', "class": '"contained"', "mode": '"auto"', "runbook": '"r.md"', "undo": '"u"',
-    "verify": '"v"', "hand_runs": RUNS, "approved_in_a_row": "10",
+    "verify": '"v"', "hand_runs": RUNS, "max_per_day": "3", "approved_in_a_row": "10",
 }
 
 
@@ -82,7 +82,7 @@ class Check(unittest.TestCase):
 
     def test_runbook_must_have_steps(self):
         template = (ROOT / "templates/runbook.md").read_text(encoding="utf-8")
-        for body in ("", "## Steps\n\n## Check\n\nlook\n", template):
+        for body in ("", "## Steps\n\nTBD\n", "## Steps\n\n## Check\n\nlook\n", template):
             with self.subTest(body[:20]):
                 (self.dir / "r.md").write_text(body, encoding="utf-8")
                 self.assertDrops(action(), "propose", "nothing under")
@@ -92,6 +92,20 @@ class Check(unittest.TestCase):
         self.assertDrops(action(hand_runs=one), "approve", "1 keeper(s)")
         stale = '[{ by = "a", on = 2026-12-01 }, { by = "b", on = 2026-01-01 }]'
         self.assertDrops(action(hand_runs=stale), "approve", "1 keeper(s)")
+
+    def test_one_person_spelled_two_ways(self):
+        runs = '[{ by = "Aiko", on = 2026-12-01 }, { by = "aiko", on = 2026-12-01 }]'
+        self.assertDrops(action(hand_runs=runs), "approve", "1 keeper(s)")
+
+    def test_auto_needs_a_daily_limit(self):
+        self.assertDrops(action(max_per_day=None), "approve", "no max_per_day")
+
+    def test_shows_how_far_an_action_could_go(self):
+        self.assertIn("x: propose (could be auto)", self.run_check(action(mode='"propose"'))[1])
+
+    def test_japanese_runbook(self):
+        (self.dir / "r.md").write_text("## 手順\n\n1. 実行する\n", encoding="utf-8")
+        self.assertEqual(self.run_check(action())[0], 0)
 
     def test_someone_who_left_takes_their_practice_along(self):
         self.assertDrops(action(hand_runs="[]"), "propose", "never done by hand")
@@ -137,6 +151,10 @@ class Check(unittest.TestCase):
             action(hand_runs="3"),
             action(klass='["read"]'),
             action(undo="1"),
+            action(max_per_day="0"),
+            action(name='"x\\nok   action y: auto"'),
+            action(approved_in_a_row="9" * 5000),
+            action(undo="[" * 100000),
             action(keeper='"a"'),
             action() + '\n[[actions]]\nname = "typo"\nclass = "permanent"\nmode = "auto"',
             "limits = 5\n",

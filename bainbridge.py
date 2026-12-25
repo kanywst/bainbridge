@@ -3,22 +3,30 @@
 
     python3 bainbridge.py check actions.toml [--date YYYY-MM-DD]
 
-Exit codes: 0 the file is honest, 1 it claims too much, 2 it cannot be read.
-On 2, treat every action as "propose".
+It checks that the file agrees with itself, not that it is true. A person has to
+review the class, the hand runs, the counts and the limits.
+
+Exit codes: 0 no action claims too much, 1 one does, 2 the file cannot be read.
+On 2, treat every action as "propose", or "hand" where the file says so.
 """
 import argparse
 import datetime as dt
 import re
 import sys
-import tomllib
 from pathlib import Path
+
+try:
+    import tomllib
+except ModuleNotFoundError:
+    print("bainbridge needs Python 3.11 or later", file=sys.stderr)
+    sys.exit(2)
 
 MODES = ["hand", "propose", "approve", "auto"]
 CAP = {"read": "auto", "contained": "auto", "wide": "approve", "permanent": "propose"}
 KINDS = ["alert", "request", "change", "schedule"]
 DEFAULTS = {"hand_run_days": 90, "approvals_for_auto": 10, "keepers_for_auto": 2}
 SIGNAL_KEYS = {"name", "kind", "owner", "next", "answer_within_minutes", "silence"}
-ACTION_KEYS = {"name", "class", "mode", "runbook", "undo", "verify", "hand_runs", "approved_in_a_row"}
+ACTION_KEYS = {"name", "class", "mode", "runbook", "undo", "verify", "max_per_day", "hand_runs", "approved_in_a_row"}
 
 
 class Invalid(Exception):
@@ -34,7 +42,13 @@ def text(item, key):
     if not isinstance(value, str):
         raise Invalid(f"{key} must be text")
     value = value.strip()
-    return "" if value.lower() in {"none", "tbd", "todo", "n/a", "-"} else value
+    if not value.isprintable():
+        raise Invalid(f"{key} must be one line of plain text")
+    return "" if is_placeholder(value) else value
+
+
+def is_placeholder(value):
+    return value.strip(" .-*\n").lower() in {"", "none", "tbd", "todo", "n/a"}
 
 
 def one_of(item, key, allowed):
@@ -52,8 +66,8 @@ def known_keys(item, allowed, where):
 def has_steps(path):
     """A runbook counts when its Steps section says something."""
     body = re.sub(r"<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.S)
-    steps = re.search(r"^## Steps\s*$(.*?)(?=^## |\Z)", body, flags=re.S | re.M)
-    return bool(steps and steps.group(1).strip())
+    steps = re.search(r"^## (?:Steps|手順)\s*$(.*?)(?=^## |\Z)", body, flags=re.S | re.M)
+    return bool(steps) and not is_placeholder(steps.group(1))
 
 
 def current_keepers(action, limits, today):
@@ -67,6 +81,7 @@ def current_keepers(action, limits, today):
         who, on = text(run, "by"), run.get("on")
         if not who or type(on) is not dt.date:
             raise Invalid("each hand run needs by (a name) and on (a date like 2026-12-10)")
+        who = who.casefold()
         age = (today - on).days
         if age < -1:  # one day of slack for time zones
             raise Invalid(f"hand run is in the future: {on}")
@@ -91,7 +106,7 @@ def check_action(action, limits, today, base):
 
     def drop(to, reason):
         nonlocal allowed
-        if MODES.index(mode) > MODES.index(to):
+        if MODES.index(mode) > MODES.index(to):  # say only what stands in the way
             why.append(reason)
         allowed = lower(allowed, to)
 
@@ -112,6 +127,11 @@ def check_action(action, limits, today, base):
         drop("propose", f"last done by hand {newest} days ago, limit {limits['hand_run_days']}")
     elif len(keepers) < limits["keepers_for_auto"]:
         drop("approve", f"{len(keepers)} keeper(s) in practice, needs {limits['keepers_for_auto']}")
+    per_day = action.get("max_per_day")
+    if per_day is None:
+        drop("approve", "no max_per_day")
+    elif type(per_day) is not int or per_day <= 0:
+        raise Invalid("max_per_day must be a whole number above 0")
     if count < limits["approvals_for_auto"]:
         drop("approve", f"{count} approvals in a row, needs {limits['approvals_for_auto']}")
     return allowed, why
@@ -180,7 +200,10 @@ def check(path, today):
         mode = action["mode"]
         over = MODES.index(mode) > MODES.index(allowed)
         bad += over
-        note = f"{mode}, allowed only {allowed}" if over else mode
+        if over:
+            note = f"{mode}, allowed only {allowed}"
+        else:
+            note = mode if mode == allowed else f"{mode} (could be {allowed})"
         lines.append(f"{'FAIL' if over else 'ok  '} action {action['name']}: {note}")
         if over:
             lines += [f"       {w}" for w in why]
@@ -194,10 +217,13 @@ def main(argv=None):
     cmd.add_argument("file")
     cmd.add_argument("--date", type=dt.date.fromisoformat, default=dt.date.today(), help="pretend today is this date")
     args = parser.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
     try:
         lines, bad = check(args.file, args.date)
-    except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError, Invalid) as e:
-        print(f"cannot check {args.file}: {e}\ntreat every action as propose", file=sys.stderr)
+    except (OSError, ValueError, RecursionError, Invalid) as e:
+        print(f"cannot check {args.file}: {e}\ntreat every action as propose, or hand where the file says so", file=sys.stderr)
         return 2
     print("\n".join(lines))
     print(f"\n{bad} problem(s)" if bad else "\nno problems")

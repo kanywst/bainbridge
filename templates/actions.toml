@@ -26,5 +26,5 @@ verify = ""
 hand_runs = [] # { by = "name", on = 2026-12-10 }, one per person. Remove people who leave.
 # steps_changed = 2026-12-10 # when the runbook's steps, check or undo last changed. Older hand runs do not count.
 approved_in_a_row = 0 # a person adds these, with links to cases that say what the approver looked at
-# max_per_day = 3 # needed for auto
+# max_per_day = 3 # needed for auto. Counts this action only, not the total of all actions.
 # After a rejection, an undo or a failed check: count to 0, and mode down one step.

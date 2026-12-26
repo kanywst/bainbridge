@@ -17,3 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A c
 - An approval names one version of a proposal, and an edit voids it
 - Proposals and approvals expire. An expired proposal goes back to the signal's owner
 - Approvals count towards `auto` only if they say what the approver looked at, and a reviewer samples three of them
+- One change at a time across all actions, and the cases in which `auto` asks for approval
+- A claim before acting, and what to do with one left by a crash
+- The scope and lifetime of the agent's credentials, and how a dropped mode takes effect
+- The agent acts under its own identity, and an approval from a place where it can write as the approver does not count

@@ -15,6 +15,7 @@
 - Hypothesis:
 - Action (name in actions.toml):
 - Could break:
+- Changed by earlier cases and not put back:
 - Evidence it would erase, and where the copy is:
 - Undo:
 - Identifier (commit or hash, new after every edit):
@@ -29,6 +30,8 @@
 
 ## What was done
 
+- Done by (the agent's own account, or a person):
+- Claim taken and released:
 - Dry run:
 - Started and finished:
 

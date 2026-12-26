@@ -70,7 +70,7 @@ Modes belong to actions, not to agents or teams. "The agent is at level 3" is no
 
 An action at `auto` may run before anyone has answered. The signal still needs a person to answer by its deadline.
 
-Small actions add up. Taking one host out is `contained`, and three cases that each take out one host are an outage. So an action runs for one case at a time, and `max_per_day` in `actions.toml` limits how often it runs at `auto`. After that it asks for approval until the next day.
+`auto` turns into `approve` for a while [when changes could add up](#one-change-at-a-time).
 
 ## Going up and coming down
 
@@ -92,7 +92,7 @@ Lowering a mode needs no review. Every change that gives the agent more room doe
 
 `bainbridge.py check` finds a file that contradicts itself. It cannot tell whether Aiko really did the hand run, or whether deleting a database was entered as `read`. The review is what checks that. Agents use the reviewed file on the main branch, not an edited copy.
 
-The agent's credentials follow the modes. They cover reading, plus the actions that are at `approve` or `auto` today, and nothing else. A mode without matching permissions is only a request. When an action drops, take the permission away too.
+The agent's credentials follow the modes. A mode without matching permissions is only a request. [Credentials](#credentials) says how they are given and taken back.
 
 Two keepers do not cover every night. If the person on duty has never done the action, they call a keeper. If that is not good enough for a service, require everyone on the rota: set `keepers_for_auto` to their number.
 
@@ -141,6 +141,57 @@ Ten clicks look the same as ten reviews. So an approval counts towards `auto` on
 
 This finds careless approvals after the fact, and only some of them. `check` sees the number and nothing else. If your approvers are too busy to look, leave the action at `approve` or lower it.
 
+## Acting
+
+### One change at a time
+
+Small actions add up. Taking one host out is `contained`, but taking out one, restarting another and draining a third is an outage. So of all the actions in one `actions.toml`, only one runs at a time. `read` actions are free. The next one starts when the check of the last one has passed or it has been undone.
+
+Changes that stay in place add up too. Each proposal lists what earlier cases changed and have not put back.
+
+An action at `auto` asks for approval, and says why, when:
+
+- It has reached its `max_per_day` today
+- Another case is open in which the service is down
+- A deploy is running, or the team has announced a freeze, for example for peak hours
+
+Nothing limits the total of different actions over a day, and `check` does not look at it. Teams have to watch that themselves.
+
+### The claim
+
+A runner can start twice: a retry, a second schedule, or a crash. Two rules keep it from acting twice.
+
+- **One open case per signal and target.** If the same signal comes again while its case is open, add it to that case.
+- **A claim before the first step.** Whoever acts, agent or person, takes the claim for this `actions.toml`. It names the case, the action, the target, the proposal and the runner. Write "started" in it before the first step, and "finished" with the result after the check or the undo. Then release it.
+
+Only one runner may be able to take the claim, even when two try in the same second. A database row with a unique key does this, and so does a file that is created only if it does not exist. Looking for a claim and then writing one does not.
+
+### After a crash
+
+A claim never expires by itself. If a runner finds one that says "started" and not "finished", it does not run the action. It does the runbook's check first and writes down what it sees.
+
+| What it finds | What it does |
+| --- | --- |
+| The action took effect | Records that, and goes on with step 6 |
+| It did not, or only in part, or it is not clear | Hands the case over. A person decides whether to undo, finish or start again |
+
+If the claim does not say "started", nothing ran. The same case may go on if its approval is still valid. A claim still held after the signal's deadline goes to the person on duty, who may release it.
+
+### Credentials
+
+- **Reading** can be a standing credential. It cannot change anything.
+- **Acting** needs a credential for one action and its undo in one case. It is issued after the claim, by something the agent does not control, such as the deploy system. The issuer runs `check` on the main branch first and refuses if the mode is too low. The credential ends with the case, and after one hour at the latest. An hour is a guess.
+
+In this way a dropped mode takes effect at the next request, and an hour later at the most.
+
+If your platform has only standing credentials, use one for each action, so that you can take back one without the others. Someone then has to revoke it by hand. Treat a failed `check` as a signal with an owner and a deadline: until the credential is revoked, the agent can still do what the mode forbids. The action has come down only when the revocation is written down.
+
+### Whose name
+
+The agent acts under its own identity, such as a bot account, and never under a person's. Its comments, commits and merges then show who did them, and it cannot approve in someone's name.
+
+Where it has to use a person's account, start each entry it writes with `agent:` and the case. This helps an honest reader. It does not prove anything, because the same account can write without the mark. So an approval counts only from a place where the agent cannot write, such as the prompt of the tool that runs it, or a deploy approval that needs the person's own sign-in. If there is no such place, every action except `read` stays at `propose`.
+
 ## Signals
 
 Each signal has an owner, a deadline, and the person it goes to next. If no person has answered by the deadline, your paging tool passes it on. Do not leave that to the agent or to memory. If the next person is silent for as long again, it goes to the whole team.
@@ -185,6 +236,7 @@ Some rules need a second person. If you run everything yourself, change them lik
 - **`next`** says that nobody follows, for example `next = "nobody: the case stays open"`. When the deadline passes, the proposal expires at once, since there is nobody else to ask. Silence is still not a yes.
 - **Raising a mode** takes two days. Write the change on one day, read it again on another day, and merge it then. The agent never writes it.
 - **`auto`** is for `read` actions only. Leave `keepers_for_auto` at 2: with one keeper, every other action stops at `approve`.
+- **The agent's name** matters more, since your account is the approver's account. Give the agent [its own](#whose-name).
 - **When you are away**, nobody answers. Lower every action except `read` to `propose` before you leave.
 
 ## What to measure

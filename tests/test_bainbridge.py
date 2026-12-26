@@ -39,13 +39,13 @@ class Check(unittest.TestCase):
         self.dir = Path(tmp.name)
         (self.dir / "r.md").write_text("## Steps\n\n1. do it\n")
 
-    def run_check(self, body, signal=SIGNAL, date=TODAY):
+    def run_check(self, body, signal=SIGNAL, date=TODAY, flags=()):
         path = self.dir / "actions.toml"
         text = body + signal if body.startswith("limits =") else signal + body
         path.write_text(text, encoding="utf-8")
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            code = bainbridge.main(["check", str(path), "--date", date.isoformat()])
+            code = bainbridge.main(["check", str(path), "--date", date.isoformat(), *flags])
         return code, out.getvalue() + err.getvalue()
 
     def assertDrops(self, body, to, reason, **kw):
@@ -96,6 +96,36 @@ class Check(unittest.TestCase):
     def test_one_person_spelled_two_ways(self):
         runs = '[{ by = "Aiko", on = 2026-12-01 }, { by = "aiko", on = 2026-12-01 }]'
         self.assertDrops(action(hand_runs=runs), "approve", "1 keeper(s)")
+
+    def test_hand_runs_before_a_change_of_steps_do_not_count(self):
+        self.assertDrops(action(steps_changed="2026-12-02"), "propose", "steps changed on 2026-12-02")
+        self.assertEqual(self.run_check(action(steps_changed="2026-12-01"))[0], 0)
+        one = '[{ by = "a", on = 2026-12-01 }, { by = "b", on = 2026-12-20 }]'
+        self.assertDrops(action(hand_runs=one, steps_changed="2026-12-02"), "approve", "1 keeper(s)")
+        self.assertDrops(action(hand_runs=None, steps_changed="2026-12-02"), "propose", "never done by hand")
+
+    def test_warns_before_practice_runs_out(self):
+        last = dt.date(2026, 12, 1)
+        for age, word in ((75, "ok  "), (76, "warn"), (90, "warn")):
+            with self.subTest(age):
+                day = last + dt.timedelta(age)
+                code, out = self.run_check(action(), date=day)
+                self.assertEqual(code, 0)
+                self.assertIn(f"{word} action x: auto, {90 - age} day(s) of practice left", out)
+                strict = self.run_check(action(), date=day, flags=["--strict"])[0]
+                self.assertEqual(strict, int(word == "warn"))
+
+    def test_days_left_count_the_keepers_the_mode_needs(self):
+        runs = '[{ by = "a", on = 2026-12-26 }, { by = "b", on = 2026-10-07 }]'
+        self.assertIn("warn action x: auto, 10 day(s)", self.run_check(action(hand_runs=runs))[1])
+        code, out = self.run_check(action(hand_runs=runs, mode='"approve"'))
+        self.assertIn("ok   action x: approve (could be auto), 90 day(s)", out)
+        self.assertNotIn("practice left", self.run_check(action(hand_runs=runs, mode='"propose"'))[1])
+
+    def test_short_limits_warn_later(self):
+        body = "[limits]\nhand_run_days = 30\n" + action()
+        self.assertIn("ok   action x: auto, 11 day(s)", self.run_check(body, date=dt.date(2026, 12, 20))[1])
+        self.assertIn("warn action x: auto, 10 day(s)", self.run_check(body, date=dt.date(2026, 12, 21))[1])
 
     def test_auto_needs_a_daily_limit(self):
         self.assertDrops(action(max_per_day=None), "approve", "no max_per_day")
@@ -149,6 +179,8 @@ class Check(unittest.TestCase):
             action(hand_runs='[{ by = "a", on = "2026-12-01" }]'),
             action(hand_runs="[{ on = 2026-12-01 }]"),
             action(hand_runs="3"),
+            action(steps_changed='"2026-12-01"'),
+            action(steps_changed="2026-12-28"),
             action(klass='["read"]'),
             action(undo="1"),
             action(max_per_day="0"),

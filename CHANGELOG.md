@@ -11,3 +11,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A c
 - Rules for a person who works alone
 - Templates, a made-up example, a daily check workflow and an agent skill
 - A Claude Code plugin manifest
+- What counts as a hand run, and what does not
+- `steps_changed` in `actions.toml`: hand runs from before a change of the runbook's steps do not count
+- `check` shows the days of practice left and warns 14 days ahead. `--strict` turns a warning into a failure

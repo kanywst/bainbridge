@@ -1,5 +1,6 @@
 # Copy to .github/workflows/ in the repository that holds your actions.toml.
-# A failed run means that an action claims more than the team's practice allows.
+# A failed run means that an action claims more than the team's practice allows,
+# or, in the daily run, that it will within 14 days. Make sure that failures reach the keepers.
 name: Bainbridge check
 
 on:
@@ -18,4 +19,4 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.x"
-      - run: python3 bainbridge.py check actions.toml
+      - run: python3 bainbridge.py check actions.toml ${{ github.event_name == 'schedule' && '--strict' || '' }}

@@ -1,6 +1,6 @@
 # What starts work, and what may be done about it.
 # Any change that gives the agent more room goes through review by a person:
-# a class, a limit, a hand run, a count, a runbook or a mode. Anyone may lower a mode at once.
+# a class, a limit, a hand run, an earlier steps_changed, a count, a runbook or a mode. Anyone may lower a mode at once.
 # Check it every day with: python3 bainbridge.py check actions.toml
 
 # [limits] # say why if you change these
@@ -24,6 +24,7 @@ runbook = "" # path from this file
 undo = ""
 verify = ""
 hand_runs = [] # { by = "name", on = 2026-12-10 }, one per person. Remove people who leave.
+# steps_changed = 2026-12-10 # when the runbook's steps, check or undo last changed. Older hand runs do not count.
 approved_in_a_row = 0 # a person adds these, with links to the cases
 # max_per_day = 3 # needed for auto
 # After a rejection, an undo or a failed check: count to 0, and mode down one step.

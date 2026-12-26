@@ -88,17 +88,33 @@ An action comes down at once, without a meeting, when:
 - A proposal was rejected, the action was undone, or its check failed. Whoever closes the case sets the count to 0 and lowers the mode one step, `auto` to `approve` or `approve` to `propose`, as part of closing it. The agent may do this. It may never raise anything.
 - A keeper leaves. Delete their hand runs. Practice does not pass to the next person.
 
-Lowering a mode needs no review. Every change that gives the agent more room does: a class, a limit, a hand run, the count, a runbook, or the mode itself. A person writes it, with links to the cases or the hand run, and another person approves it. In GitHub, a [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) entry for `actions.toml` and the runbooks can require this.
+Lowering a mode needs no review. Every change that gives the agent more room does: a class, a limit, a hand run, an earlier `steps_changed`, the count, a runbook, or the mode itself. A person writes it, with links to the cases or the hand run, and another person approves it. In GitHub, a [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) entry for `actions.toml` and the runbooks can require this.
 
 `bainbridge.py check` finds a file that contradicts itself. It cannot tell whether Aiko really did the hand run, or whether deleting a database was entered as `read`. The review is what checks that. Agents use the reviewed file on the main branch, not an edited copy.
 
 The agent's credentials follow the modes. They cover reading, plus the actions that are at `approve` or `auto` today, and nothing else. A mode without matching permissions is only a request. When an action drops, take the permission away too.
 
-A hand run can be a drill in a test environment. It counts only if the person did it from the runbook without the agent.
-
 Two keepers do not cover every night. If the person on duty has never done the action, they call a keeper. If that is not good enough for a service, require everyone on the rota: set `keepers_for_auto` to their number.
 
 The 90 days come from aviation: in the United States a pilot may carry passengers only after three takeoffs and landings [in the preceding 90 days](https://www.ecfr.gov/current/title-14/section-61.57). Nobody has shown that the number suits operations. 10 approvals and two keepers are guesses. Change them in `actions.toml` and note why.
+
+### What counts as a hand run
+
+A hand run counts when one person follows the runbook's steps and check without the agent, in production or in a test environment where the steps have a real effect. In a test environment, do the undo too. Record where it was, how long it took and what was wrong in the page.
+
+It does not count when the person only read the page, only did the dry run, watched someone else, or was given the commands by the agent.
+
+An announced run in staging counts, but it says little about a bad night. A drill says more: when the person who answers the monthly fake signal does the action by hand, that is a hand run too. The method does not force this. Whoever reviews a hand run asks about one that found nothing wrong and took far less time than the others.
+
+### When a runbook changes
+
+If a change alters what a person does under Steps, Check or Undo, earlier hand runs no longer count. The same change sets `steps_changed` in `actions.toml` to the date the new text was written, and `check` ignores hand runs before that date. A spelling fix, or a new line under "When not to use it", does not need this. To avoid a gap, have someone do a hand run from the new text and merge both together.
+
+`check` cannot see that a runbook was edited. The reviewer has to ask.
+
+### Before practice runs out
+
+`check` shows how many days are left before an action drops for lack of practice. It warns 14 days ahead, or a third of `hand_run_days` if that is shorter. 14 is a guess as well. A warning alone does not fail the check. With `--strict` it does, so run it that way once a day, where a failure reaches the keepers.
 
 ## Signals
 

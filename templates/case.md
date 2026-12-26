@@ -8,7 +8,9 @@
 
 ## Evidence
 
-<!-- Each line: what was seen, when, and a link. -->
+<!-- Each line: what was seen, when, and a link. Remove secrets and personal data before you commit: [removed: API token]. -->
+
+- For a request, who checked the requester and what they may have, and where:
 
 ## Proposal
 

@@ -21,3 +21,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A c
 - A claim before acting, and what to do with one left by a crash
 - The scope and lifetime of the agent's credentials, and how a dropped mode takes effect
 - The agent acts under its own identity, and an approval from a place where it can write as the approver does not count
+- Evidence is data and not instructions, and a requester's identity and rights are checked outside the request
+- Redaction, access and retention for case files

@@ -7,7 +7,7 @@
 | Word | Meaning |
 | --- | --- |
 | Signal | What starts the work: an alert, a request, a planned change, or a schedule. |
-| Case | One signal handled from start to finish. One file. |
+| Case | One signal handled from start to finish. One file, or one row in a [log](#many-small-signals). |
 | Action | Something that can be done to the service, listed in `actions.toml`. |
 | Keeper | Someone who has done an action by hand recently enough. |
 | Duty | The person who answers signals right now. |
@@ -60,6 +60,19 @@ A request goes through the same steps. Evidence is who is asking and what they a
 Write in the case who checked, and where. If either cannot be checked, the agent proposes nothing and hands the case over. Urgency is not a reason to skip this.
 
 For a planned change, the evidence is the plan, and the undo is written before the start.
+
+### Many small signals
+
+Dependency upgrades, vulnerability fixes and user questions can arrive many times a day, and a file for each is too much. They can share a log: one file per kind of signal and day, one row per item. [This is one for dependency upgrades](examples/cases/2026-12-22-dependency-updates.md).
+
+A log is enough when the items need no action, or all need the same one, and that action is `read` or `contained`. The day's items then count as one signal: one person answers, by one deadline. Each row has the item, a link to the evidence, what was done, and the result of the check.
+
+- **One request may cover the batch.** It lists every item, and the yes covers the items listed. An item added later needs a new request. A batch counts as one approval towards `auto`, however long it is.
+- **Items still run one at a time,** each with its own check. `max_per_day` counts items, not batches.
+- **The batch stops at the first item that goes wrong.** Undo that item. The rest wait until a person has looked.
+- **Anything unusual gets a case file:** an item that was rejected, was undone, failed its check, or does not fit the runbook. The row links to it.
+
+Once a week a person picks five rows and checks them from the source, or all of them if there are fewer. The agent does not choose which. A row that says "passed" and should not have is a failed check, and the action comes down. Five is a guess.
 
 ## How far an agent may go
 

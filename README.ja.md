@@ -82,7 +82,7 @@ skill を読めるほかのエージェントでは、`skills/bainbridge` をそ
 | --- | --- |
 | [METHOD.ja.md](METHOD.ja.md) | 手順の本体。段階、モード、条件、訓練、役割 |
 | [bainbridge.py](bainbridge.py) | チェック用のスクリプト |
-| [templates/](templates/) | 操作の一覧、ケース、runbook、毎日のチェック |
+| [templates/](templates/) | 操作の一覧、ケース、小さな信号の日誌、runbook、毎日のチェック |
 | [examples/](examples/) | 架空の 4 人のチーム |
 | [skills/bainbridge](skills/bainbridge/SKILL.md) | エージェントへの指示 |
 | [CHANGELOG.md](CHANGELOG.md) | 規則、数値、ファイル形式の変更 |

@@ -16,6 +16,14 @@ answer_within_minutes = 480
 next = "team lead"
 silence = "none for 7 days: send a test request, the form may be broken"
 
+[[signal]]
+name = "dependency-updates"
+kind = "schedule"
+owner = "duty"
+answer_within_minutes = 480
+next = "team lead"
+silence = "no pull requests for 14 days: look at the update bot"
+
 [[action]]
 name = "read-host-logs"
 class = "read"
@@ -37,3 +45,16 @@ class = "permanent"
 mode = "propose"
 undo = "remove the grant. What was read in the meantime cannot be taken back"
 verify = "the person can open the page they asked for and nothing else"
+
+# Came down from approve on 2026-12-22, see cases/2026-12-22-dependency-updates.md.
+# Step 2 of the runbook is new, so Ben's hand run no longer counts.
+[[action]]
+name = "merge-dev-upgrade"
+class = "contained"
+mode = "propose"
+runbook = "runbooks/merge-dev-upgrade.md"
+undo = "revert the merge commit"
+verify = "main passes on the merge commit"
+hand_runs = [{ by = "Aiko", on = 2026-12-23 }, { by = "Ben", on = 2026-12-16 }]
+steps_changed = 2026-12-23
+approved_in_a_row = 0

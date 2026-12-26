@@ -80,7 +80,7 @@ For another agent that reads skills, copy `skills/bainbridge` to where it looks 
 | --- | --- |
 | [METHOD.md](METHOD.md) | The method: steps, modes, conditions, drills, roles |
 | [bainbridge.py](bainbridge.py) | The check |
-| [templates/](templates/) | Action list, case, runbook, daily check |
+| [templates/](templates/) | Action list, case, log for many small signals, runbook, daily check |
 | [examples/](examples/) | A made-up team of four |
 | [skills/bainbridge](skills/bainbridge/SKILL.md) | Instructions for the agent |
 | [CHANGELOG.md](CHANGELOG.md) | Changes to rules, limits and the file format |

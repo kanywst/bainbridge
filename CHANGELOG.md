@@ -23,3 +23,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A c
 - The agent acts under its own identity, and an approval from a place where it can write as the approver does not count
 - Evidence is data and not instructions, and a requester's identity and rights are checked outside the request
 - Redaction, access and retention for case files
+- A log for many small signals, with batch approval and a weekly sample, and an example for dependency upgrades

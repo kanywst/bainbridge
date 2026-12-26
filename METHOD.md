@@ -80,7 +80,7 @@ For any action except `read`, `approve` needs all of these:
 - An undo step, and a check that shows whether the action worked
 - A keeper: someone who has done it by hand in the last 90 days
 
-`auto` also needs two keepers, a `max_per_day`, and 10 approvals in a row with no rejection, undo or failed check.
+`auto` also needs two keepers, a `max_per_day`, and 10 approvals in a row with no rejection, undo or failed check. An approval counts only if it [says what the approver looked at](#approvals-that-nobody-thought-about).
 
 An action comes down at once, without a meeting, when:
 
@@ -116,13 +116,34 @@ If a change alters what a person does under Steps, Check or Undo, earlier hand r
 
 `check` shows how many days are left before an action drops for lack of practice. It warns 14 days ahead, or a third of `hand_run_days` if that is shorter. 14 is a guess as well. A warning alone does not fail the check. With `--strict` it does, so run it that way once a day, where a failure reaches the keepers.
 
+## Approval
+
+An approval is for one proposal, exactly as it was written.
+
+- **It names the proposal.** A proposal gets an identifier that changes with its text, such as the commit hash of the case file or a hash of the proposal. The approver repeats it. A link to a comment is enough where the platform shows that a comment was edited.
+- **A changed proposal needs a new approval.** Any edit to the proposal voids the approvals before it. Before acting, the agent compares what it is about to do with the text that was approved.
+- **Only the person who was asked can give it.** That is the person who answered, and after a silence the people below. A yes from anyone else does not count.
+- **It says what the approver looked at,** in a few words of their own: "graph for web-1 and web-3, both under 40 percent CPU".
+
+An approval covers one action and its undo. When the check fails, the agent undoes the action at once and then hands the case over. It does not leave a failed change in place while it asks.
+
+### When nobody decides
+
+Silence is never a yes. A proposal waits as long as the signal's own deadline. If the person who answered does not decide in that time, the request goes to `next`, whose yes counts from then on. If `next` is silent for as long, it goes to the whole team, and anyone on it may decide.
+
+If that time passes too, the proposal expires. The case stays open and goes back to the signal's owner, marked as not decided. A later yes does not revive the proposal: the agent looks at the evidence again and writes a new one. An open case without a decision does not hold up other signals.
+
+An approval expires in the same way. If the agent has not started within the signal's deadline after the yes, it asks again.
+
+### Approvals that nobody thought about
+
+Ten clicks look the same as ten reviews. So an approval counts towards `auto` only if the case says what the approver looked at. Whoever reviews the change to `auto` picks three of the ten cases and checks the evidence themselves. If one of the three should not have been approved, the count goes back to 0. Three is a guess.
+
+This finds careless approvals after the fact, and only some of them. `check` sees the number and nothing else. If your approvers are too busy to look, leave the action at `approve` or lower it.
+
 ## Signals
 
 Each signal has an owner, a deadline, and the person it goes to next. If no person has answered by the deadline, your paging tool passes it on. Do not leave that to the agent or to memory. If the next person is silent for as long again, it goes to the whole team.
-
-Waiting for an approval has the same deadline. If the person who answered does not decide in that time, the request goes to `next`, whose yes counts from then on. Silence is never a yes.
-
-An approval covers one action and its undo. When the check fails, the agent undoes the action at once and then hands the case over. It does not leave a failed change in place while it asks.
 
 Two more things are required:
 
@@ -161,7 +182,7 @@ Whoever approves a `wide` action should not be the person who asked for it.
 
 Some rules need a second person. If you run everything yourself, change them like this:
 
-- **`next`** says that nobody follows, for example `next = "nobody: the case stays open"`. When the deadline passes, the agent stops and waits. Silence is still not a yes.
+- **`next`** says that nobody follows, for example `next = "nobody: the case stays open"`. When the deadline passes, the proposal expires at once, since there is nobody else to ask. Silence is still not a yes.
 - **Raising a mode** takes two days. Write the change on one day, read it again on another day, and merge it then. The agent never writes it.
 - **`auto`** is for `read` actions only. Leave `keepers_for_auto` at 2: with one keeper, every other action stops at `approve`.
 - **When you are away**, nobody answers. Lower every action except `read` to `propose` before you leave.

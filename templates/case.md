@@ -17,11 +17,14 @@
 - Could break:
 - Evidence it would erase, and where the copy is:
 - Undo:
+- Identifier (commit or hash, new after every edit):
 
 ## Decision
 
 - Decided by (person, or the action's mode):
-- Asked at, and answered at:
+- Proposal identifier they approved:
+- What they looked at, in their words:
+- Asked at, and answered at (or expired at):
 - Decision and reason (a yes covers the undo):
 
 ## What was done

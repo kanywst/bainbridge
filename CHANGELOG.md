@@ -14,3 +14,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A c
 - What counts as a hand run, and what does not
 - `steps_changed` in `actions.toml`: hand runs from before a change of the runbook's steps do not count
 - `check` shows the days of practice left and warns 14 days ahead. `--strict` turns a warning into a failure
+- An approval names one version of a proposal, and an edit voids it
+- Proposals and approvals expire. An expired proposal goes back to the signal's owner
+- Approvals count towards `auto` only if they say what the approver looked at, and a reviewer samples three of them

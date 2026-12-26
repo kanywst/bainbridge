@@ -122,6 +122,16 @@ class Check(unittest.TestCase):
         self.assertIn("ok   action x: approve (could be auto), 90 day(s)", out)
         self.assertNotIn("practice left", self.run_check(action(hand_runs=runs, mode='"propose"'))[1])
 
+    def test_days_left_follow_the_number_of_keepers(self):
+        runs = '[{ by = "a", on = 2026-12-26 }, { by = "b", on = 2026-12-16 }, { by = "c", on = 2026-12-06 }]'
+        for need, left in ((1, 90), (2, 80), (3, 70)):
+            with self.subTest(need):
+                out = self.run_check(f"[limits]\nkeepers_for_auto = {need}\n" + action(hand_runs=runs))[1]
+                self.assertIn(f"ok   action x: auto, {left} day(s)", out)
+
+    def test_strict_still_fails_on_a_problem(self):
+        self.assertEqual(self.run_check(action(hand_runs=None), flags=["--strict"])[0], 1)
+
     def test_short_limits_warn_later(self):
         body = "[limits]\nhand_run_days = 30\n" + action()
         self.assertIn("ok   action x: auto, 11 day(s)", self.run_check(body, date=dt.date(2026, 12, 20))[1])

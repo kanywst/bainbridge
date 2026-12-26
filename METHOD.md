@@ -65,7 +65,7 @@ For a planned change, the evidence is the plan, and the undo is written before t
 
 Dependency upgrades, vulnerability fixes and user questions can arrive many times a day, and a file for each is too much. They can share a log: one file per kind of signal and day, one row per item. [This is one for dependency upgrades](examples/cases/2026-12-22-dependency-updates.md).
 
-A log is enough when the items need no action, or all need the same one, and that action is `read` or `contained`. The day's items then count as one signal: one person answers, by one deadline. Each row has the item, a link to the evidence, what was done, and the result of the check.
+A log is enough when the items need no action, or all need the same one, and that action is `read` or `contained`. Each item is still its own case, but the day's items share one answer and one deadline. Each row has the item, a link to the evidence, what was done, and the result of the check.
 
 - **One request may cover the batch.** It lists every item, and the yes covers the items listed. An item added later needs a new request. A batch counts as one approval towards `auto`, however long it is.
 - **Items still run one at a time,** each with its own check. `max_per_day` counts items, not batches.
@@ -123,7 +123,7 @@ An action comes down at once, without a meeting, when:
 - A proposal was rejected, the action was undone, or its check failed. Whoever closes the case sets the count to 0 and lowers the mode one step, `auto` to `approve` or `approve` to `propose`, as part of closing it. The agent may do this. It may never raise anything.
 - A keeper leaves. Delete their hand runs. Practice does not pass to the next person.
 
-Lowering a mode needs no review. Every change that gives the agent more room does: a class, a limit, a hand run, an earlier `steps_changed`, the count, a runbook, or the mode itself. A person writes it, with links to the cases or the hand run, and another person approves it. In GitHub, a [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) entry for `actions.toml` and the runbooks can require this.
+Lowering a mode needs no review. Every change that gives the agent more room does: a class, a limit, a hand run, an earlier or removed `steps_changed`, the count, a runbook, or the mode itself. A person writes it, with links to the cases or the hand run, and another person approves it. In GitHub, a [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) entry for `actions.toml` and the runbooks can require this. Such an entry also holds up a change that lowers a mode. In that case take the credential away first, and let the review follow.
 
 `bainbridge.py check` finds a file that contradicts itself. It cannot tell whether Aiko really did the hand run, or whether deleting a database was entered as `read`. The review is what checks that. Agents use the reviewed file on the main branch, not an edited copy.
 
@@ -184,7 +184,7 @@ Small actions add up. Taking one host out is `contained`, but taking out one, re
 
 Changes that stay in place add up too. Each proposal lists what earlier cases changed and have not put back.
 
-An action at `auto` asks for approval, and says why, when:
+An action at `auto`, other than `read`, asks for approval, and says why, when:
 
 - It has reached its `max_per_day` today
 - Another case is open in which the service is down
@@ -197,13 +197,15 @@ Nothing limits the total of different actions over a day, and `check` does not l
 A runner can start twice: a retry, a second schedule, or a crash. Two rules keep it from acting twice.
 
 - **One open case per signal and target.** If the same signal comes again while its case is open, add it to that case.
-- **A claim before the first step.** Whoever acts, agent or person, takes the claim for this `actions.toml`. It names the case, the action, the target, the proposal and the runner. Write "started" in it before the first step, and "finished" with the result after the check or the undo. Then release it.
+- **A claim before the first step.** Whoever acts, agent or person, takes the claim for this `actions.toml`. `read` actions need none. It names the case, the action, the target, the proposal and the runner. Write "started" in it before the first step, and "finished" with the result after the check or the undo. Then release it. A batch may hold one claim, which then names the current item, with its own "started" and "finished".
 
 Only one runner may be able to take the claim, even when two try in the same second. A database row with a unique key does this, and so does a file that is created only if it does not exist. Looking for a claim and then writing one does not.
 
 ### After a crash
 
-A claim never expires by itself. If a runner finds one that says "started" and not "finished", it does not run the action. It does the runbook's check first and writes down what it sees.
+A claim never expires by itself. A runner that finds one waits or hands over, because the other runner may still be at work. Only when the claim is for its own case, and the runner named in it is known to have stopped, does it go on as below.
+
+If the claim says "started" and not "finished", the runner does not run the action. It does the runbook's check first and writes down what it sees.
 
 | What it finds | What it does |
 | --- | --- |
@@ -225,7 +227,7 @@ If your platform has only standing credentials, use one for each action, so that
 
 The agent acts under its own identity, such as a bot account, and never under a person's. Its comments, commits and merges then show who did them, and it cannot approve in someone's name.
 
-Where it has to use a person's account, start each entry it writes with `agent:` and the case. This helps an honest reader. It does not prove anything, because the same account can write without the mark. So an approval counts only from a place where the agent cannot write, such as the prompt of the tool that runs it, or a deploy approval that needs the person's own sign-in. If there is no such place, every action except `read` stays at `propose`.
+Where it has to use a person's account, start each entry it writes with `agent:` and the case. This helps an honest reader. It does not prove anything, because the same account can write without the mark. So an approval counts only from a place where the agent cannot write as the approver, such as an issue where the agent has its own account, the prompt of the tool that runs it, or a deploy approval that needs the person's own sign-in. If there is no such place, every action except `read` stays at `propose`.
 
 ## Signals
 
@@ -244,7 +246,7 @@ The agent hands the case to the person who answered, or to `next` if nobody has,
 - The evidence contradicts itself
 - The runbook says not to use it here, or a step does not go as written
 - The dry run shows something the proposal did not mention
-- The same action was already tried in this case
+- The same action was already tried in this case, or in a log, on this item
 
 It must fail where people can see it. Trying again quietly is not allowed.
 

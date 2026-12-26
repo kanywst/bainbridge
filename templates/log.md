@@ -12,6 +12,7 @@ One row per item. An item that is rejected, undone, fails or does not fit the ru
 - Items, each with its target:
 - Could break:
 - Changed by earlier cases and not put back:
+- Evidence it would erase, and where the copy is:
 - Undo:
 - Identifier (commit or hash, new after every edit):
 

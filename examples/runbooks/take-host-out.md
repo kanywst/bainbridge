@@ -31,5 +31,5 @@ Two or more hosts have errors, or another host is already out. Two hosts carry t
 
 | Date | Who | Where | Minutes | What was wrong in this page |
 | --- | --- | --- | --- | --- |
-| 2026-11-20 | Ben | staging | 9 | It did not say how many hosts must stay in |
-| 2026-12-10 | Aiko | staging | 5 | Nothing |
+| 2026-11-20 | Ben | staging | 19 | It did not say how many hosts must stay in |
+| 2026-12-10 | Aiko | staging | 14 | Nothing |

@@ -12,6 +12,7 @@ A made-up log. The packages are made up too.
 - Items: pull requests 311, 312, 314 and 315. 313 is left out, see below
 - Could break: the build and the tests. None of the four is part of the running service
 - Changed by earlier cases and not put back: nothing
+- Evidence it would erase: none
 - Undo: revert the merge of that item
 - Identifier: commit 91b7d20 of this file
 
@@ -31,8 +32,8 @@ A made-up log. The packages are made up too.
 | --- | --- | --- | --- | --- |
 | 311 example-linter 4.2.1 to 4.2.2 | (link to pull request) | 09:46 | main passed at 09:52 | |
 | 312 example-test-runner 8.0.3 to 8.0.4 | (link to pull request) | 09:53 | main passed at 09:59 | |
-| 313 example-http 2.6.0 to 3.0.0 | (link to pull request) | not done | | Its own case. It is part of the running service and a major version |
-| 314 example-formatter 1.9.0 to 1.9.1 | (link to pull request) | 10:00 | main failed at 10:05. Reverted at 10:06, main passed at 10:11 | Its own case. The new version formats two files differently |
+| 313 example-http 2.6.0 to 3.0.0 | (link to pull request) | not done | | (link to case) It is part of the running service and a major version |
+| 314 example-formatter 1.9.0 to 1.9.1 | (link to pull request) | 10:00 | main failed at 10:05. Reverted at 10:06, main passed at 10:11 | (link to case) The new version formats two files differently |
 | 315 example-type-checker 5.5.1 to 5.5.2 | (link to pull request) | not done | | Waits, because 314 failed |
 
 ## After the failure

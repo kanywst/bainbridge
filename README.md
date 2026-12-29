@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" alt="Bainbridge logo: a black gorilla gripping a red hand crank" width="160">
+
 # Bainbridge
 
 Bainbridge is an operations method for teams that let AI agents do part of the work. It starts from an alert, a request or a change, and ends when someone has checked that the service is back.

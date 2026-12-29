@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" alt="Bainbridge logo: a black gorilla gripping a red hand crank" width="160">
+
 # Bainbridge
 
 Bainbridge は、運用の一部を AI エージェントに任せるチームのための、運用の手順である。アラート・依頼・変更から始まり、サービスが戻ったことを確かめて終わる。

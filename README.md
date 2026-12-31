@@ -2,7 +2,7 @@
 
 # Bainbridge
 
-Bainbridge is an operations method for teams that let AI agents do part of the work. It starts from an alert, a request or a change, and ends when someone has checked that the service is back.
+Bainbridge is a set of rules for teams that let AI agents do part of their operations work. An agent may carry out an operation only if a person has recently done it by hand. When that practice lapses, the agent goes back to writing proposals. The rules cover a case from the alert, request or change until someone has checked that the service is back.
 
 **English** | [日本語](README.ja.md)
 
